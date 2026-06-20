@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { Upload, AlertTriangle, ShieldAlert, Cpu, Users, UserMinus, FileText, CheckCircle, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -40,7 +40,8 @@ function App() {
     formData.append('file', file);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/upload', {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+      const res = await fetch(`${apiUrl}/api/upload`, {
         method: 'POST',
         body: formData,
       });
@@ -69,7 +70,8 @@ function App() {
     });
     setSynthesis(null);
 
-    const eventSource = new EventSource(`http://127.0.0.1:8000/api/stream-attack/${documentId}`);
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+    const eventSource = new EventSource(`${apiUrl}/api/stream-attack/${documentId}`);
     
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data);
