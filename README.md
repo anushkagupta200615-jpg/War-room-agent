@@ -1,23 +1,48 @@
 # War Room Agent
 
-## Brief Description
-War Room Agent is a full-stack application that processes documents (PDF/Markdown) and streams the thought processes of agents as they "attack" or analyze the document. It uses a Retrieval-Augmented Generation (RAG) approach to index the document using ChromaDB and generates responses using Google's Gemini models.
+### An AI system that pressure-tests your documents in real-time.
+
+---
+
+## The problem
+
+Strategic plans, business proposals, and critical documents often lack objective, adversarial review. We build echo chambers around our ideas, and by the time real-world pressure hits, it's too late to fix the fundamental flaws. You need a team to tear your document apart before it ever sees the light of day.
+
+---
+
+## What it does
+
+**War Room Agent** is a full-stack system that ingests your critical documents (PDF/Markdown) and streams the live thought processes of an adversarial AI agent attacking your strategy.
+
+It uses Retrieval-Augmented Generation (RAG) to deeply understand your text, and Google Gemini to ruthlessly analyze it. As the agent processes the document, you watch its thoughts stream live on the dashboard, giving you real-time visibility into the weaknesses of your strategy.
+
+---
 
 ## Architecture
-The application is divided into two main components:
 
-### Backend (FastAPI)
-- **Framework:** FastAPI (Python)
-- **Database:** ChromaDB (Vector Database)
-- **AI Models:** Google Gemini (`gemini-1.5-pro` / `embedding-001`) via LangChain
-- **Key Features:**
-  - Document upload and processing (`/api/upload`)
-  - Server-Sent Events (SSE) streaming for agent attack thought processes (`/api/stream-attack/{document_id}`)
-- **Environment:** Managed via `.env` (excluding from version control for security)
+The system is built on a modern, decoupled architecture:
 
-### Frontend (React + Vite)
-- **Framework:** React with Vite build tool
-- **Styling:** Tailwind CSS (likely, based on the presence of `tailwind.config.js`)
-- **Key Features:**
-  - Connects to the backend APIs to upload documents.
-  - Receives and displays the live streaming thought processes of the agents.
+```mermaid
+graph TD
+    User([User]) -->|Uploads Document| UI[React + Vite Frontend]
+    User -->|Views Live Stream| UI
+    
+    UI -->|POST /api/upload| API[FastAPI Backend]
+    UI -->|GET /api/stream-attack| API
+    
+    subgraph Backend Services
+        API -->|Extract & Chunk| DocProcessor[Document Processor]
+        DocProcessor -->|Store Embeddings| DB[(ChromaDB Vector Store)]
+        
+        API -->|Initiate Attack| Agent[LangChain Attack Agent]
+        Agent <-->|Query Context| DB
+        Agent <-->|LLM Calls| Gemini[Google Gemini API]
+    end
+```
+
+### Components
+
+- **Frontend (React + Vite):** A blazing-fast, Tailwind-styled interface that handles document uploads and renders the Server-Sent Events (SSE) stream of the agent's thought process.
+- **Backend (FastAPI):** A high-performance Python API that manages the orchestration.
+- **Vector Database (ChromaDB):** Stores the embedded document chunks for rapid contextual retrieval.
+- **AI Engine (Google Gemini):** Powers the core adversarial reasoning, orchestrated via LangChain.
