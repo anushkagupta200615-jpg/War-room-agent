@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warroom-dark: #0f172a;
+  --color-warroom-panel: #1e293b;
+  --color-warroom-text: #f8fafc;
+  --color-warroom-accent: #ef4444;
+  --color-warroom-green: #22c55e;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-warroom-dark);
+    color: var(--color-warroom-text);
+  }
+}
+
+/* Custom scrollbar for streaming text */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}

@@ -1,0 +1,21 @@
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+chroma_db/
+temp_*/
+
+# Node / Frontend
+frontend/node_modules/
+node_modules/
+dist/
+build/
+.DS_Store
